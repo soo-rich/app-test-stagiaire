@@ -1,3 +1,4 @@
+import CreateForm from "@/views/createobjet";
 import FirstPage from "@/views/firstpage";
 import Image from "next/image";
 
@@ -15,6 +16,7 @@ export default function Home() {
           priority
         />
 
+        <CreateForm />
         <FirstPage />
 
         <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">

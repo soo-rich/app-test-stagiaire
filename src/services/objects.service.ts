@@ -5,10 +5,10 @@ import {
   ObjectDataType,
 } from "@/types/objects.type";
 class ObjectsService {
-  url: string = "objects";
+  url: string = "posts";
 
   async getObject(id?: string[]) {
-    return await instance_api.get<ObjectsTatbleResponse>(this.url, {
+    return await instance_api.get<ObjectsTatbleResponse>(this.url.concat(""), {
       params: id,
     });
   }
@@ -19,6 +19,10 @@ class ObjectsService {
 
   async createObject(data: ObjectDataType) {
     return (await instance_api.post<ObjectsResponse>(this.url, data)).data;
+  }
+
+  async deleteObject(id: string) {
+    return await instance_api.delete(`${this.url}/${id}`);
   }
 }
 
