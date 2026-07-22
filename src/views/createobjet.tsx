@@ -51,88 +51,89 @@ const queryClient  = useQueryClient()
     };
 
     return (
-        <>
-            <div className={add.isPending? "bg-yellow-500":""}>
-                <p>Etat de soumission: {
-                    add.isPending?"En Cours":"Pas En Cours"
-                }</p>
-            </div>
+      <>
+        <h1 className="text-2xl font-bold text-center">Creation</h1>
+        <div className={add.isPending ? "bg-yellow-500" : ""}>
+          <p>
+            Etat de soumission: {add.isPending ? "En Cours" : "Pas En Cours"}
+          </p>
+        </div>
+        {succes && (
+          <div className={"text-center bg-green-500 w-full h-6"}>
+            <p>Succes</p>
+          </div>
+        )}{" "}
+        {!succes && (
+          <div className={"text-center bg-red-500 w-full h-6"}>
+            <p>Error</p>
+          </div>
+        )}
+        <form
+          noValidate
+          className={"my-3 flex flex-1 gap-2"}
+          onSubmit={form1.handleSubmit(SubMit)}
+        >
+          <Controller
+            render={({ field }) => {
+              return (
+                <input
+                  {...field}
+                  type="text"
+                  placeholder=": Name Ulrih"
+                  id={"name"}
+                  className=" border-2 focus:border-4 focus:border-green-500 px-2"
+                />
+              );
+            }}
+            name={"name"}
+            control={form1.control}
+          />
+          <Controller
+            render={({ field }) => {
+              return (
+                <div className={"flex flex-col gap-1"}>
+                  <label htmlFor="date">Stock</label>
+                  <input
+                    {...field}
+                    type="number"
+                    placeholder="100"
+                    id={"date"}
+                    className=" border-2 focus:border-4 focus:border-green-500 px-2"
+                  />
+                </div>
+              );
+            }}
+            name={"price"}
+            control={form1.control}
+          />
+          <Controller
+            render={({ field }) => {
+              return (
+                <div className={"flex flex-col gap-1"}>
+                  <label htmlFor="date">Stock</label>
+                  <input
+                    {...field}
+                    type="number"
+                    placeholder="100"
+                    id={"date"}
+                    className=" border-2 focus:border-4 focus:border-green-500 px-2"
+                  />
+                </div>
+              );
+            }}
+            name={"stock"}
+            control={form1.control}
+          />
 
-            {succes && (<div className={'text-center bg-green-500 w-full h-6'}>
-                <p>
-                    Succes
-                </p>
-            </div>)}   {!succes && (<div className={'text-center bg-red-500 w-full h-6'}>
-                <p>
-                    Error
-                </p>
-            </div>)}
-            <form
-                noValidate
-                className={"my-3 flex flex-1 gap-2"}
-                onSubmit={form1.handleSubmit(SubMit)}
-            >
-                <Controller
-                    render={({field}) => {
-                        return (
-                            <input
-                                {...field}
-                                type="text"
-                                placeholder=": Name Ulrih"
-                                id={"name"}
-                                className=" border-2 focus:border-4 focus:border-green-500 px-2"
-                            />
-                        );
-                    }}
-                    name={"name"}
-                    control={form1.control}
-                />
-                <Controller
-                    render={({field}) => {
-                        return (
-                            <div className={"flex flex-col gap-1"}>
-                                <label htmlFor="date">Stock</label>
-                                <input
-                                    {...field}
-                                    type="number"
-                                    placeholder="100"
-                                    id={"date"}
-                                    className=" border-2 focus:border-4 focus:border-green-500 px-2"
-                                />
-                            </div>
-                        );
-                    }}
-                    name={"price"}
-                    control={form1.control}
-                />
-                <Controller
-                    render={({field}) => {
-                        return (
-                            <div className={"flex flex-col gap-1"}>
-                                <label htmlFor="date">Stock</label>
-                                <input
-                                    {...field}
-                                    type="number"
-                                    placeholder="100"
-                                    id={"date"}
-                                    className=" border-2 focus:border-4 focus:border-green-500 px-2"
-                                />
-                            </div>
-                        );
-                    }}
-                    name={"stock"}
-                    control={form1.control}
-                />
-
-                <button
-                    type="submit"
-                    disabled={add.isPending}
-                    className="inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium shadow-sm transition-all duration-200 hover:bg-blue-700 hover:shadow-md active:scale-95 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
-                >
-                    {add.isPending?"En Cours":"Ajouter Moi"}
-                </button>
-            </form>
-        </>
+          <button
+            type="submit"
+            disabled={add.isPending}
+            className="inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium shadow-sm transition-all duration-200 hover:bg-blue-700 hover:shadow-md active:scale-95 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
+          >
+            {add.isPending ? "En Cours" : "Ajouter Moi"}
+          </button>
+        </form>
+      </>
     );
 };
 

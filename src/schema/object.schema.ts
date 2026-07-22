@@ -9,4 +9,6 @@ export const ObjectSchema = v.object({
   stock: v.pipe(v.number(), v.minValue(10, "error number < 10")),
 });
 
+export const updateSchema = v.partial(ObjectSchema);
+
 

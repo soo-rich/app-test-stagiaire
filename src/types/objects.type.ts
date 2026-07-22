@@ -1,6 +1,6 @@
 import * as v from "valibot";
 
-import { ObjectSchema } from "@/schema/object.schema";
+import { ObjectSchema, updateSchema } from "@/schema/object.schema";
 
 export type ObjectsTatbleResponse = ObjectsResponse[];
 
@@ -11,5 +11,5 @@ export type ObjectsResponse = {
   stock: number;
 };
 
-
 export type ObjectDataType = v.InferInput<typeof ObjectSchema>;
+export type UpdateDataType = v.InferInput<typeof updateSchema>;
