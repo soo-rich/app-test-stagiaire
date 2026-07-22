@@ -5,7 +5,7 @@ import {
   ObjectDataType,
 } from "@/types/objects.type";
 class ObjectsService {
-  url: string = "posts";
+  url: string = "products";
 
   async getObject(id?: string[]) {
     return await instance_api.get<ObjectsTatbleResponse>(this.url.concat(""), {
@@ -21,7 +21,7 @@ class ObjectsService {
     return (await instance_api.post<ObjectsResponse>(this.url, data)).data;
   }
 
-  async deleteObject(id: string) {
+  async deleteObject(id: number) {
     return await instance_api.delete(`${this.url}/${id}`);
   }
 }

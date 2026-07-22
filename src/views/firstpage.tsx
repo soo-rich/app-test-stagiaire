@@ -5,10 +5,10 @@ import Card from "@/components/Card";
 import ObjectsService from "@/services/objects.service";
 import { ObjectsResponse } from "@/types/objects.type";
 import { useQuery } from "@tanstack/react-query";
+import { Chicle } from "next/font/google";
+import { useState } from "react";
 
 const CardObject = (props: ObjectsResponse) => {
-
-
   const sup = () => {
     const service = new ObjectsService();
     service.deleteObject(props.id);
@@ -16,11 +16,12 @@ const CardObject = (props: ObjectsResponse) => {
 
   return (
     <Card>
-      <h3 className="text-center">{props.title}</h3>
+      <h3 className="text-center">{props.name}</h3>
       <hr />
 
       <div className="flex flex-col justify-between px-1">
-        <p>{props.body}</p>
+        <p>Price : {props.price}</p>
+        <p>Stock : {props.stock}</p>
       </div>
       <hr />
       <div
@@ -40,22 +41,53 @@ const CardObject = (props: ObjectsResponse) => {
 };
 
 const FirstPage = () => {
-  const { data } = useQuery({
-    queryKey: [],
+  const [cible, setCible] = useState("A");
+
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["product", cible],
     queryFn: async () => {
       const service = new ObjectsService();
 
       return service.getObject();
     },
-    retryDelay: 10_000,
   });
 
+  if (isLoading) {
+    return <p>Chargement en Cours</p>;
+  }
+
+  if (isError) {
+    return <p>REquete Echouer</p>;
+  }
+
   return (
-    <div className="my-16 w-full grid grid-cols-3 gap-2">
-      {data?.data?.map((item) => (
-        <CardObject key={item.id} {...item} />
-      ))}
-    </div>
+    <>
+      <div className=" flex flex-row ga-2 w-full">
+        <button
+          type="button"
+          className="inline-flex items-center justify-center rounded-lg bg-green-500 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-200 "
+          onClick={() => {
+            setCible("A");
+          }}
+        >
+          Product A{" "}
+        </button>
+        <button
+          type="button"
+          className="inline-flex items-center justify-center rounded-lg bg-yellow-500 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-200 "
+          onClick={() => {
+            setCible("B");
+          }}
+        >
+          Product B{" "}
+        </button>
+      </div>
+      <div className="my-16 w-full grid grid-cols-3 gap-2">
+        {data?.data?.map((item) => (
+          <CardObject key={item.id} {...item} />
+        ))}
+      </div>
+    </>
   );
 };
 

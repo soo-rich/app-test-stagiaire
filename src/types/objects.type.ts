@@ -5,11 +5,11 @@ import { ObjectSchema } from "@/schema/object.schema";
 export type ObjectsTatbleResponse = ObjectsResponse[];
 
 export type ObjectsResponse = {
-  id: string;
-  title: string;
-  body?: string;
+  id: number;
+  name: string;
+  price: number;
+  stock: number;
 };
-
 
 
 export type ObjectDataType = v.InferInput<typeof ObjectSchema>;
